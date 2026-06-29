@@ -81,7 +81,7 @@ pub fn run(alloc: Allocator) !u8 {
         .docs = opts.docs,
     };
 
-    var pager: Pager = if (!opts.@"no-pager") .init(alloc) else .{};
+    var pager: Pager = if (!opts.@"no-pager") .init() else .{};
     defer pager.deinit();
     var buffer: [4096]u8 = undefined;
     const writer = pager.writer(&buffer);
